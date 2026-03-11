@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --common: #9d9d9d;
+  --uncommon: #1eff00;
+  --rare: #0070dd;
+  --epic: #a335ee;
+  --legendary: #ff8000;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #0a0a1a;
+  color: #e0e0e0;
+  font-family: 'Courier New', monospace;
+  overflow: hidden;
+}
+
+.rarity-common { color: var(--common); border-color: var(--common); }
+.rarity-uncommon { color: var(--uncommon); border-color: var(--uncommon); }
+.rarity-rare { color: var(--rare); border-color: var(--rare); }
+.rarity-epic { color: var(--epic); border-color: var(--epic); }
+.rarity-legendary { color: var(--legendary); border-color: var(--legendary); }
+
+.rarity-bg-common { background-color: rgba(157,157,157,0.2); }
+.rarity-bg-uncommon { background-color: rgba(30,255,0,0.2); }
+.rarity-bg-rare { background-color: rgba(0,112,221,0.2); }
+.rarity-bg-epic { background-color: rgba(163,53,238,0.2); }
+.rarity-bg-legendary { background-color: rgba(255,128,0,0.2); }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #1a1a2e; }
+::-webkit-scrollbar-thumb { background: #333366; border-radius: 3px; }
+
+/* Pixel font feel */
+.pixel-text {
+  font-family: 'Courier New', monospace;
+  text-shadow: 1px 1px 0 rgba(0,0,0,0.8);
+  image-rendering: pixelated;
+}
+
+/* Animations */
+@keyframes gachaGlow {
+  0% { box-shadow: 0 0 5px #ff8000; }
+  50% { box-shadow: 0 0 30px #ff8000, 0 0 60px #a335ee; }
+  100% { box-shadow: 0 0 5px #ff8000; }
+}
+
+.gacha-animation {
+  animation: gachaGlow 1.5s ease-in-out;
+}
+
+@keyframes damageFloat {
+  0% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-30px); }
+}
+
+@keyframes lootBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.loot-bounce {
+  animation: lootBounce 1s ease-in-out infinite;
+}
